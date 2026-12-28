@@ -1,0 +1,154 @@
+{
+  "_canvas": "tapFrac is [0.5 + offsetFromCentre / 1200, yFromTop / 2400]. The CanvasScaler matches on HEIGHT at a 1080x2400 reference, so the canvas is exactly 2400 units tall on every device and exactly 1080x2400 on the capture phone, which uba-screenshot forces to that size. 1200 is the midpoint of the two canvas widths a phone can present, so the worst x error is a tenth of the offset from centre - far inside every control here. Every number is read out of CdyConfig.cs and CdyModal.cs by the generator, not estimated from a picture, and a layout mirror re-checks that each tap lands inside the control it names.",
+  "_walk": "Patch 1 attempt 1 is a fixed seed (100342, refill 6208871): a six by seven bed with no syrup, a sixteen swap budget and a recipe asking for nine green apple hearts. The four board taps are the first two trades the greedy solver really walks on that exact bed, replayed by a headless harness over the shipped CdyBoard / CdyRun / CdySolver: trade one cascades twice and trade two once, so MOVES goes 16 -> 15 -> 14 and the burst meter reaches 34 of 100. The two picking taps save no frame, so a selection ring can never be mistaken for a duplicate of the idle board.",
+  "_safety": "Nothing drains on its own in a budgeted round, so the bed holds its state indefinitely between steps and a baseline run never ends at all. The only idle motion is the hint, which needs 26 seconds of silence - longer than any gap in this walk - and then pulses once and stops.",
+  "steps": [
+    {
+      "waitLoader": true,
+      "wait": 2.4,
+      "shot": "01_MenuScreen",
+      "screen": "Hub",
+      "_why": "the hub, after the splash hands over - stars/patch/decor plates, the mark, PLAY and the six routes"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.3417
+      ],
+      "label": "PLAY",
+      "control": "PLAY",
+      "screen": "Hub",
+      "wait": 3.2,
+      "shot": "02_GameScreen_Idle",
+      "_why": "patch 1 opens: a six by seven bed, the recipe strip asking for nine green apples, MOVES 16, the control hint"
+    },
+    {
+      "tapFrac": [
+        0.7,
+        0.4283
+      ],
+      "label": "DROP COLUMN 5 ROW 3",
+      "control": "Cell4x2",
+      "screen": "Game",
+      "wait": 1,
+      "_why": "picks the drop up - the ring and the hint line change, but the frame is not captured, so a near-identical shot can never be saved"
+    },
+    {
+      "tapFrac": [
+        0.8333,
+        0.4283
+      ],
+      "label": "DROP COLUMN 6 ROW 3",
+      "control": "Cell5x2",
+      "screen": "Game",
+      "wait": 3.2,
+      "shot": "03_GameScreen_Match",
+      "_why": "the trade stands: a line pops, the bed falls into it and pops again, CHAIN x1.50 floats, MOVES 16 -> 15"
+    },
+    {
+      "tapFrac": [
+        0.3,
+        0.5617
+      ],
+      "label": "DROP COLUMN 2 ROW 5",
+      "control": "Cell1x4",
+      "screen": "Game",
+      "wait": 1,
+      "_why": "picks up the second trade"
+    },
+    {
+      "tapFrac": [
+        0.3,
+        0.6283
+      ],
+      "label": "DROP COLUMN 2 ROW 6",
+      "control": "Cell1x5",
+      "screen": "Game",
+      "wait": 3.2,
+      "shot": "04_GameScreen_Cascade",
+      "_why": "a second line pops, MOVES 15 -> 14, the burst meter crosses a third of its track"
+    },
+    {
+      "tapFrac": [
+        0.8417,
+        0.0883
+      ],
+      "label": "PAUSE",
+      "control": "PAUSE",
+      "screen": "Game",
+      "wait": 2.2,
+      "shot": "05_PauseCard",
+      "_why": "the pause card over a frozen bed, with its three captioned keys"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.5508
+      ],
+      "label": "HOW TO PLAY",
+      "control": "HOW TO PLAY",
+      "screen": "PauseCard",
+      "wait": 2.4,
+      "shot": "06_HowToScreen",
+      "_why": "step one of the control cards, reached from the pause card"
+    },
+    {
+      "tapFrac": [
+        0.7,
+        0.675
+      ],
+      "label": "NEXT",
+      "control": "NEXT",
+      "screen": "HowTo",
+      "wait": 2,
+      "shot": "07_HowToLines",
+      "_why": "step two: the line diagram, a different picture and a different caption"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.8708
+      ],
+      "label": "MENU",
+      "control": "MENU",
+      "screen": "HowTo",
+      "wait": 1.8,
+      "_why": "back to the hub - not captured, because the hub is already frame 01"
+    },
+    {
+      "tapFrac": [
+        0.2875,
+        0.5042
+      ],
+      "label": "LEVELS",
+      "control": "LEVELS",
+      "screen": "Hub",
+      "wait": 2.2,
+      "shot": "08_MapScreen",
+      "_why": "the garden map: four locations of three patches, the first open and the rest padlocked"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.8708
+      ],
+      "label": "MENU",
+      "control": "MENU",
+      "screen": "Map",
+      "wait": 1.8,
+      "_why": "back to the hub again, uncaptured for the same reason"
+    },
+    {
+      "tapFrac": [
+        0.7125,
+        0.5833
+      ],
+      "label": "COLLECTION",
+      "control": "COLLECTION",
+      "screen": "Hub",
+      "wait": 2.2,
+      "shot": "09_CollectionScreen",
+      "_why": "the five shelves with their lifetime counts, and the drop the day is doubling"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+You are an asset generator for a mobile game. Generate all images described below and save them as PNG files in the CURRENT DIRECTORY.
+
+RULES:
+1. Use your NATIVE IMAGE GENERATION TOOL to generate each image - do NOT draw with Python/PIL, use the real AI image generation tool.
+2. After generating each image, copy it from the generated_images path to the current directory with the correct filename.
+3. Use these EXACT filenames, one image each, 1 in total: bg_splash.png. The app code already references exactly these names.
+4. Do NOT resize images - save them at the native resolution. Resizing is done externally.
+5. TRANSPARENT BACKGROUNDS: every image MUST have a transparent background (PNG with alpha channel): one isolated object, nothing behind it.
+6. NO TEXT, NO LETTERS, NO NUMBERS, NO WORDS in any image.
+7. Draw the facing / direction EXACTLY as stated - the game does not rotate or mirror these images.
+8. Do NOT create a zip archive. Do NOT overwrite _style_reference.png.
+9. When completely done, print exactly: CODEX_ASSETS_DONE
+
+STYLE: every image in the same style as _style_reference.png in this folder (the game's existing art): same rendering, palette, outline and lighting.
+
+ASSET SPECIFICATION:
+- bg_splash.png: Night candy-kitchen counter, deep plum to magenta vertical gradient, blurred candy jars in the lower third, empty centre. Chunky casual cartoon, thick outlines, no photo. Portrait 19.5:9.
+
+GAME (from the brief):
+Название игры - "Sweet Candy Rain"
+Основные цвета и тематика - бренд (гембловый) - "sweet bonanza age category 18"
+Основная механика - "slots"
+780х1666 - png - бекграунд игры, края не должны быть закруглённые (НЕПРОЗРАЧНЫЙ фон, полноцветная заливка)

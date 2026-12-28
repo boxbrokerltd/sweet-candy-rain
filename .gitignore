@@ -1,0 +1,63 @@
+# Unity — commit Assets/, Packages/, ProjectSettings/ and ALL .meta files.
+# Everything Unity regenerates on import is excluded so Build Automation checks
+# out a clean project and rebuilds Library itself.
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+[Rr]ecordings/
+.gradle/
+# IDE / solution files (regenerated)
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+.vs/
+.idea/
+# OS cruft
+.DS_Store
+Thumbs.db
+# never commit signing material, credentials, or local pipeline state
+*.keystore
+*.jks
+key.properties
+.env.secrets
+uba-creds.txt
+unity_service_account.txt
+.pipeline-state.env
+.uba-signing.log
+*.log
+
+# pipeline scratch — never ship
+.git-askpass.sh
+.push.log
+.diagnosis.json
+.diagnosis.claude-raw.log
+# obfuscation scratch / markers
+# .preobfuscated IS pushed to UBA: WhiteBuild.RunObfuscation returns early when it
+# sees the marker, so the destructive ObfuscateBuildHook never runs on the cloud
+# builder (ANDROID-4764/4054, 24.11.2026 — the hook's UnpackTemplatePrefabsRecursive
+# step broke the stripped-prefab references held by codegen MonoBehaviours like
+# MenuDirector._content, and the MENU_BOOT GameObject was silently dropped from
+# level0 at build time). The attach-obfuscated-source.sh gate writes the marker into
+# OBF_DIR when host-side Plana runs; approve-pipeline-unity.sh writes it into
+# PROJECT_DIR when ATTACH_OBF_SOURCE=0, so both paths reach UBA with the marker.
+.obfseed
+.obf-style
+.obf-src.log
+.indexer-params
+.regen-feedback.txt
+# editor-only obfuscation tooling: deleted before the push, ignored as a safety net so
+# Plana/Maintainer DLLs never ship even if the deletion step is skipped. The brackets are
+# escaped — unescaped, [DEL] is a gitignore character class.
+/Assets/_EXT \[DEL\]/
+Assets/_EXT \[DEL\]/
